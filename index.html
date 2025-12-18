@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathfinder International Bible College</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <!-- ===== AUTHENTICATION CONTAINER ===== -->
+    <div id="authContainer" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="loginTab">Login</div>
+                <div class="auth-tab" id="signupTab">Sign Up</div>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+                <div class="auth-footer">
+                    <p>No account? <a href="#" id="showSignup">Sign up</a></p>
+                </div>
+            </form>
+            
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone (Optional)</label>
+                    <input type="tel" id="signupPhone" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupCountry">Country</label>
+                    <select id="signupCountry" class="form-control" required>
+                        <option value="">Select Country</option>
+                        <option value="Nigeria">Nigeria</option>
+                        <option value="Ghana">Ghana</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="United States">United States</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="Canada">Canada</option>
+                        <option value="India">India</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Germany">Germany</option>
+                        <option value="France">France</option>
+                        <option value="Brazil">Brazil</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="signupCategory">Starting Category</label>
+                    <select id="signupCategory" class="form-control" required>
+                        <option value="Certificate">Certificate</option>
+                        <option value="Diploma">Diploma</option>
+                        <option value="Masters">Masters</option>
+                        <option value="PhD">PhD</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Profile Photo (Optional)</label>
+                    <div class="photo-upload">
+                        <div class="photo-preview" id="photoPreview">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <input type="file" id="photoUpload" accept="image/*" class="form-control">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MAIN APPLICATION ===== -->
+    <div id="appContainer" class="hidden">
+        <!-- Header -->
+        <header>
+            <div class="container header-container">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-cross"></i></div>
+                    <div class="logo-text">Pathfinder International Bible College</div>
+                </div>
+                
+                <div class="nav-desktop">
+                    <a href="#" class="nav-link active" data-page="home">Home</a>
+                    <a href="#" class="nav-link" data-page="categories">Categories</a>
+                    <a href="#" class="nav-link" data-page="outline">Course Outline</a>
+                    <a href="#" class="nav-link" data-page="achievements">Achievements</a>
+                    <a href="#" class="nav-link" data-page="about">About</a>
+                    <a href="#" class="nav-link" data-page="contact">Contact</a>
+                    <a href="#" class="nav-link" id="logoutBtn">Logout</a>
+                </div>
+                
+                <div class="hamburger-menu" id="hamburgerMenu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <div class="profile-icon" id="profileIcon">
+                    <div id="profileInitials">U</div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#" class="nav-link active" data-page="home">Home</a>
+            <a href="#" class="nav-link" data-page="categories">Categories</a>
+            <a href="#" class="nav-link" data-page="outline">Course Outline</a>
+            <a href="#" class="nav-link" data-page="achievements">Achievements</a>
+            <a href="#" class="nav-link" data-page="about">About</a>
+            <a href="#" class="nav-link" data-page="contact">Contact</a>
+            <a href="#" class="nav-link" id="mobileLogoutBtn">Logout</a>
+        </div>
+        
+        <!-- Profile Panel -->
+        <div class="profile-panel" id="profilePanel">
+            <div class="profile-header">
+                <div class="profile-pic-large" id="profilePicLarge">
+                    <div id="profilePicLargeInitials">U</div>
+                </div>
+                <div class="profile-info">
+                    <h3 id="profileName">User Name</h3>
+                    <p id="profileEmail">user@email.com</p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Bio</label>
+                <textarea id="profileBio" class="form-control" rows="4" placeholder="Tell us about yourself..."></textarea>
+            </div>
+            
+            <div class="profile-bio">
+                <p id="bioDisplay">No bio added yet.</p>
+            </div>
+            
+            <div class="form-group">
+                <label>Update Profile Photo</label>
+                <input type="file" id="profilePhotoUpdate" accept="image/*" class="form-control">
+            </div>
+            
+            <button class="btn btn-primary w-100" id="updateProfileBtn">Update Profile</button>
+            
+            <div class="mt-3">
+                <h4>Account Info</h4>
+                <p><strong>Country:</strong> <span id="profileCountry">N/A</span></p>
+                <p><strong>Starting Category:</strong> <span id="profileCategory">N/A</span></p>
+                <p><strong>Member Since:</strong> <span id="profileJoinDate">N/A</span></p>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <main class="main-content container">
+            <!-- Home Page -->
+            <div id="homePage" class="page">
+                <div class="hero">
+                    <div class="typing-hero" id="typingHero"></div>
+                    <p>Advancing God's Kingdom through biblical education and discipleship</p>
+                </div>
+                
+                <!-- Progress Summary -->
+                <h2>Your Learning Progress</h2>
+                <div class="progress-grid" id="progressGrid">
+                    <!-- Progress cards will be dynamically inserted here -->
+                </div>
+                
+                <!-- Attendance -->
+                <div class="attendance-container card">
+                    <div class="attendance-header">
+                        <h3>Attendance Tracking</h3>
+                        <div class="streak-counter">
+                            <i class="fas fa-fire"></i>
+                            <span id="streakCount">0 day streak</span>
+                        </div>
+                    </div>
+                    <p>Mark your attendance daily to track your consistency.</p>
+                    <button class="btn btn-success" id="markAttendanceBtn">Mark Today's Attendance</button>
+                    <div class="attendance-calendar" id="attendanceCalendar">
+                        <!-- Calendar days will be dynamically inserted here -->
+                    </div>
+                </div>
+                
+                <!-- Certificates -->
+                <div class="certificates-container">
+                    <h2>Your Certificates</h2>
+                    <div class="certificate-grid" id="certificateGrid">
+                        <p class="text-center">No certificates earned yet. Complete a category to earn your first certificate!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Categories Page -->
+            <div id="categoriesPage" class="page hidden">
+                <div class="back-btn" id="categoriesBackBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </div>
+                <h2>Study Categories</h2>
+                
+                <div class="form-group mb-3">
+                    <label for="countryFilter">Filter by Country (Optional)</label>
+                    <select id="countryFilter" class="form-control">
+                        <option value="">All Countries</option>
+                        <option value="Nigeria">Nigeria</option>
+                        <option value="Ghana">Ghana</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="United States">United States</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="Canada">Canada</option>
+                        <option value="India">India</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Germany">Germany</option>
+                        <option value="France">France</option>
+                        <option value="Brazil">Brazil</option>
+                    </select>
+                </div>
+                
+                <div class="category-grid" id="categoryGrid">
+                    <!-- Categories will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <!-- Course Outline Page -->
+            <div id="outlinePage" class="page hidden">
+                <div class="back-btn" id="outlineBackBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </div>
+                <h2>Course Outlines</h2>
+                <div class="outline-container" id="outlineContainer">
+                    <!-- Course outlines will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <!-- Achievements Page -->
+            <div id="achievementsPage" class="page hidden">
+                <div class="back-btn" id="achievementsBackBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </div>
+                <h2>Your Achievements</h2>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <!-- Achievements will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <!-- Courses Page -->
+            <div id="coursesPage" class="page hidden">
+                <div class="back-btn" id="coursesBackBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Categories
+                </div>
+                <h2 id="coursesCategoryTitle">Certificate Courses</h2>
+                <div class="course-grid" id="courseGrid">
+                    <!-- Courses will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <!-- Videos Page -->
+            <div id="videosPage" class="page hidden">
+                <div class="back-btn" id="videosBackBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Courses
+                </div>
+                <h2 id="videosCourseTitle">Course Videos</h2>
+                <div class="video-grid" id="videoGrid">
+                    <!-- Videos will be dynamically inserted here -->
+                </div>
+                
+                <!-- Study Material Section -->
+                <div class="study-material card mt-4">
+                    <h3>Study Material</h3>
+                    <p>Read the study material for at least 5 minutes to unlock the next video.</p>
+                    <div class="pdf-viewer" id="pdfViewer">
+                        <i class="fas fa-file-pdf"></i>
+                        <p>Click the button below to open the study material</p>
+                        <button class="btn btn-danger" id="openPdfBtn">Open Study Material (PDF)</button>
+                    </div>
+                    <div class="watch-time">
+                        <i class="far fa-clock"></i> Time spent reading: <span id="pdfTimeSpent">0</span> minutes
+                    </div>
+                </div>
+                
+                <!-- Course Exam Section -->
+                <div class="exams-container card mt-4">
+                    <h3>Course Final Exam</h3>
+                    <p>Complete all videos to unlock the course exam. You need 80% to pass.</p>
+                    <button class="btn btn-primary" id="takeCourseExamBtn" disabled>Take Course Exam</button>
+                </div>
+                
+                <!-- Final Exam Section (for category) -->
+                <div class="exams-container card mt-4" id="finalExamSection" style="display: none;">
+                    <h3>Category Final Exam</h3>
+                    <p>Complete all courses to unlock the final exam. You need 80% to pass and earn your certificate.</p>
+                    <button class="btn btn-success" id="takeFinalExamBtn" disabled>Take Final Exam</button>
+                </div>
+            </div>
+            
+            <!-- Exam Page -->
+            <div id="examPage" class="page hidden">
+                <div class="back-btn" id="examBackBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Course
+                </div>
+                <h2 id="examTitle">Course Exam</h2>
+                <div id="examContent">
+                    <!-- Exam questions will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <!-- Certificate Page -->
+            <div id="certificatePage" class="page hidden">
+                <div class="back-btn" id="certificateBackBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </div>
+                <h2>Your Certificate</h2>
+                <div class="certificate-design" id="certificateDesign">
+                    <div class="certificate-border">
+                        <div class="certificate-logo">
+                            <i class="fas fa-cross"></i>
+                            <span>Pathfinder International Bible College</span>
+                        </div>
+                        
+                        <h1 class="certificate-title">Certificate of Completion</h1>
+                        <p class="certificate-subtitle">This is to certify that</p>
+                        
+                        <div class="certificate-content">
+                            <div class="certificate-name" id="certificateUserName">John Doe</div>
+                            <p>has successfully completed the requirements for</p>
+                            <h3 id="certificateCategory">Certificate in Biblical Studies</h3>
+                            <p>with distinction and in accordance with the standards of Pathfinder International Bible College.</p>
+                            <p class="mt-2"><strong>Score:</strong> <span id="certificateScore">95%</span></p>
+                        </div>
+                        
+                        <div class="certificate-signatures">
+                            <div class="signature">
+                                <div class="signature-line"></div>
+                                <p>Bishop Michael Asiwaju Chibuzor</p>
+                                <p>Founder</p>
+                            </div>
+                            
+                            <div class="seal">
+                                Batch of<br>Recognition<br>2024
+                            </div>
+                            
+                            <div class="signature">
+                                <div class="signature-line"></div>
+                                <p>Apostle Olabinpe Chibuzor</p>
+                                <p>Co-Founder</p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <p>Certificate ID: <span id="certificateId">PIBC-2024-001</span></p>
+                            <p>Date of Issue: <span id="certificateDate">October 15, 2024</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary" id="downloadCertificateBtn">
+                        <i class="fas fa-download"></i> Download Certificate
+                    </button>
+                    <button class="btn btn-outline" id="printCertificateBtn">
+                        <i class="fas fa-print"></i> Print Certificate
+                    </button>
+                </div>
+            </div>
+            
+            <!-- About Page -->
+            <div id="aboutPage" class="page hidden">
+                <div class="back-btn" id="aboutBackBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </div>
+                <h2>About Pathfinder International Bible College</h2>
+                <div class="card">
+                    <p>Pathfinder International Bible College is a premier institution dedicated to providing quality biblical education and training for ministry. Founded by Bishop Michael Asiwaju Chibuzor and Apostle Olabinpe Chibuzor, our mission is to equip believers with sound doctrinal knowledge and practical ministry skills.</p>
+                    
+                    <h3 class="mt-3">Our Vision</h3>
+                    <p>To raise a generation of biblically sound, Spirit-filled, and practically equipped ministers who will advance God's kingdom across nations.</p>
+                    
+                    <h3 class="mt-3">Our Programs</h3>
+                    <p>We offer four levels of certification: Certificate, Diploma, Masters, and PhD in Biblical Studies. Each program is carefully designed to provide comprehensive biblical knowledge and practical ministry training.</p>
+                    
+                    <h3 class="mt-3">Our Faculty</h3>
+                    <p>Our faculty comprises seasoned ministers, theologians, and practitioners with years of experience in ministry and biblical education.</p>
+                    
+
+
+
+
+<h3>Our Leadership</h3>
+                    <p><strong>Founder & Chancellor:</strong> Bishop Michael Asiwaju Chibuzor</p>
+                    <p><strong>Co-Founder & Vice Chancellor:</strong> Apostle Olabinpe Chibuzor</p>
+                    
+                    <p><strong>Director of Online Education: --</p>
+                    
+                    <h3>Our Programs</h3>
+                    <p>We offer five levels of theological education:</p>
+                    <ul>
+                        <li><strong>Certificate Program:</strong> Foundational biblical studies for new believers and lay ministers</li>
+                        <li><strong>Diploma Program:</strong> Intermediate theological training for church workers</li>
+                        <li><strong>Bachelor Program:</strong> Undergraduate degree for those pursuing vocational ministry</li>
+                        <li><strong>Masters Program:</strong> Graduate studies for experienced ministers and teachers</li>
+                        <li><strong>PhD Program:</strong> Doctoral research for theological scholars and academic leaders</li>
+                    </ul>
+                    
+                    <h3>Our Methodology</h3>
+                    <p>At Pathfinder International Bible College, we believe in:</p>
+                    <ol>
+                        <li><strong>Biblical Foundation:</strong> All teaching is rooted in Scripture</li>
+                        <li><strong>Practical Application:</strong> Connecting theological knowledge to real ministry situations</li>
+                        <li><strong>Global Perspective:</strong> Preparing students for ministry in diverse cultural contexts</li>
+                        <li><strong>Spiritual Formation:</strong> Emphasizing personal holiness and character development</li>
+                        <li><strong>Accessible Education:</strong> Making quality theological training available to all</li>
+                    </ol>
+
+
+
+
+
+                    <h3 class="mt-3">Contact Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Address: 123 Ministry Avenue, Faith City, Nigeria</p>
+                    <p><i class="fas fa-phone"></i> Phone: +234 803 392 1202, +234 704 269 6459 </p>
+                    <p><i class="fas fa-envelope"></i> Email: Pathfindersint@gmail.com</p>
+                    <!-- <p><i class="fas fa-globe"></i> Website: www.pibc.edu</p> -->
+                </div>
+            </div>
+            
+            <!-- Contact Page -->
+            <div id="contactPage" class="page hidden">
+                <div class="back-btn" id="contactBackBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </div>
+                <h2>Contact Us</h2>
+                <div class="card">
+                    <h3>Send us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Your Name</label>
+                            <input type="text" id="contactName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Your Email</label>
+                            <input type="email" id="contactEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" class="form-control" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="container footer-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-cross"></i></div>
+                    <div class="logo-text">Pathfinder International Bible College</div>
+                </div>
+                <p>© 2025 Pathfinder International Bible College. All rights reserved.</p>
+                <p><i>Equipping believers for effective ministry</i></p>
+                <!-- <p class="mt-2"><small>Note: This platform uses localStorage. Data is stored locally on your device and is not secure for production use.</small></p> -->
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Video Player Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="videoModalTitle">Video Title</h3>
+                <button class="modal-close" id="videoModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-player">
+                    <video id="modalVideoPlayer" controls>
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-info">
+                    <p id="videoModalDescription">Video description will appear here.</p>
+                    <div class="watch-time">
+                        <i class="far fa-clock"></i> Watch time: <span id="videoWatchTime">0</span> minutes
+                        <span id="videoUnlockStatus"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PDF Modal -->
+    <div class="modal" id="pdfModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Study Material</h3>
+                <button class="modal-close" id="pdfModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="pdf-viewer">
+                    <i class="fas fa-file-pdf"></i>
+                    <h3>Study Material PDF</h3>
+                    <p>This is a simulated PDF viewer. In a real implementation, you would embed an actual PDF here.</p>
+                    <p>For this demo, we'll simulate reading time. Please keep this window open for at least 5 minutes to unlock the next video.</p>
+                    <div class="mt-3">
+                        <p><strong>Reading time:</strong> <span id="pdfTimer">0:00</span> minutes</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="pdfProgressFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confettiContainer"></div>
+    <script src="Script.js"></script>
+    <script>
+        
+    </script>
+</body>
+</html>
